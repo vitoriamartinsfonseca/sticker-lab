@@ -1,0 +1,19 @@
+[
+{"id": "sub018-delagothicone-regular", "event": "SUB 018", "family": "Dela Gothic One", "weight": 400, "italic": false, "url": "fonts/DelaGothicOne-Regular.ttf", "at": 1},
+{"id": "sub018-anton-regular", "event": "SUB 018", "family": "Anton", "weight": 400, "italic": false, "url": "fonts/Anton-Regular.ttf", "at": 2},
+{"id": "sub018-barlowcondensed-medium", "event": "SUB 018", "family": "Barlow Condensed", "weight": 500, "italic": false, "url": "fonts/BarlowCondensed-Medium.ttf", "at": 3, "primaryAt": 1},
+{"id": "sub018-barlowcondensed-extrabold", "event": "SUB 018", "family": "Barlow Condensed", "weight": 800, "italic": false, "url": "fonts/BarlowCondensed-ExtraBold.ttf", "at": 4, "primaryAt": 1},
+{"id": "sub018-barlowcondensed-mediumitalic", "event": "SUB 018", "family": "Barlow Condensed", "weight": 500, "italic": true, "url": "fonts/BarlowCondensed-MediumItalic.ttf", "at": 5, "primaryAt": 1},
+{"id": "sub018-barlowcondensed-extrabolditalic", "event": "SUB 018", "family": "Barlow Condensed", "weight": 800, "italic": true, "url": "fonts/BarlowCondensed-ExtraBoldItalic.ttf", "at": 6, "primaryAt": 1},
+{"id": "sunset-shrikhand-regular", "event": "SUB SUNSET", "family": "Shrikhand", "weight": 400, "italic": false, "url": "fonts/Shrikhand-Regular.ttf", "at": 7},
+{"id": "sunset-bagelfatone-regular", "event": "SUB SUNSET", "family": "Bagel Fat One", "weight": 400, "italic": false, "url": "fonts/BagelFatOne-Regular.ttf", "at": 8},
+{"id": "sunset-pacifico-regular", "event": "SUB SUNSET", "family": "Pacifico", "weight": 400, "italic": false, "url": "fonts/Pacifico-Regular.ttf", "at": 9},
+{"id": "outros-anton-regular", "event": "Outros eventos", "family": "Anton", "weight": 400, "italic": false, "url": "fonts/Anton-Regular.ttf", "at": 13},
+{"id": "outros-delagothicone-regular", "event": "Outros eventos", "family": "Dela Gothic One", "weight": 400, "italic": false, "url": "fonts/DelaGothicOne-Regular.ttf", "at": 14},
+{"id": "outros-bagelfatone-regular", "event": "Outros eventos", "family": "Bagel Fat One", "weight": 400, "italic": false, "url": "fonts/BagelFatOne-Regular.ttf", "at": 15},
+{"id": "outros-pacifico-regular", "event": "Outros eventos", "family": "Pacifico", "weight": 400, "italic": false, "url": "fonts/Pacifico-Regular.ttf", "at": 16},
+{"id": "outros-barlowcondensed-medium", "event": "Outros eventos", "family": "Barlow Condensed", "weight": 500, "italic": false, "url": "fonts/BarlowCondensed-Medium.ttf", "at": 17},
+{"id": "outros-barlowcondensed-extrabold", "event": "Outros eventos", "family": "Barlow Condensed", "weight": 800, "italic": false, "url": "fonts/BarlowCondensed-ExtraBold.ttf", "at": 18},
+{"id": "outros-barlowcondensed-mediumitalic", "event": "Outros eventos", "family": "Barlow Condensed", "weight": 500, "italic": true, "url": "fonts/BarlowCondensed-MediumItalic.ttf", "at": 19},
+{"id": "outros-barlowcondensed-extrabolditalic", "event": "Outros eventos", "family": "Barlow Condensed", "weight": 800, "italic": true, "url": "fonts/BarlowCondensed-ExtraBoldItalic.ttf", "at": 20}
+]
