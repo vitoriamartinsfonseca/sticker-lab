@@ -1,0 +1,20 @@
+[
+{"id": "sub018-modelo-1", "event": "SUB 018", "text": "EU VOU\nPRA SUB", "cfg": {"b": true, "c1": "#050505", "sw": 14, "sc": "#dcff00", "rot": -5, "lh": 92}, "at": 1},
+{"id": "sub018-modelo-2", "event": "SUB 018", "text": "HOJE TEM\nBAILE", "cfg": {"b": true, "c1": "#dcff00", "sw": 14, "sc": "#050505", "rot": 3, "lh": 92}, "at": 2},
+{"id": "sub018-modelo-3", "event": "SUB 018", "text": "ATÉ DE\nMANHÃ", "cfg": {"b": true, "c1": "#ffffff", "warp": "onda", "wi": 45, "lh": 100}, "at": 3},
+{"id": "sub018-modelo-4", "event": "SUB 018", "text": "SOLD OUT", "cfg": {"b": true, "i": true, "c1": "#dcff00", "sw": 11, "sc": "#4a2bd6", "rot": -7}, "at": 4},
+{"id": "sub018-modelo-5", "event": "SUB 018", "text": "ÚLTIMO\nLOTE", "cfg": {"b": true, "c1": "#dcff00", "sw": 8, "sc": "#050505", "d": 14, "dc": "#050505", "lh": 100}, "at": 5},
+{"id": "sub018-modelo-6", "event": "SUB 018", "text": "NOS VEMOS\nNA PISTA", "cfg": {"b": true, "i": true, "c1": "#050505", "sw": 13, "sc": "#dcff00", "lh": 92}, "at": 6},
+{"id": "sunset-modelo-1", "event": "SUB SUNSET", "text": "Te vejo no\npôr do sol", "cfg": {"fill": "grad", "c1": "#ffd23c", "c2": "#ff4d8d", "sw": 9, "sc": "#4b1248", "rot": -4}, "at": 7},
+{"id": "sunset-modelo-2", "event": "SUB SUNSET", "text": "Verão\no ano todo", "cfg": {"font": "Bagel Fat One", "c1": "#ff6a2b", "sw": 11, "sc": "#ffffff", "sh": 7, "sb": 14, "shc": "#4b1248"}, "at": 8},
+{"id": "sunset-modelo-3", "event": "SUB SUNSET", "text": "Golden hour", "cfg": {"font": "Pacifico", "c1": "#ffd23c", "sw": 9, "sc": "#4b1248", "warp": "arco", "wi": 40}, "at": 9},
+{"id": "sunset-modelo-4", "event": "SUB SUNSET", "text": "Hoje tem\nSunset", "cfg": {"c1": "#ffffff", "sw": 6, "sc": "#ff4d8d", "d": 14, "dc": "#4b1248"}, "at": 10},
+{"id": "sunset-modelo-5", "event": "SUB SUNSET", "text": "SOLD OUT", "cfg": {"font": "Bagel Fat One", "c1": "#ffffff", "sw": 10, "sc": "#ff6a2b", "rot": -7}, "at": 11},
+{"id": "sunset-modelo-6", "event": "SUB SUNSET", "text": "Só mais\num sol", "cfg": {"fill": "grad", "c1": "#ff4d8d", "c2": "#ff6a2b", "sw": 10, "sc": "#ffd23c", "warp": "bojo", "wi": 45}, "at": 12},
+{"id": "outros-modelo-1", "event": "Outros eventos", "text": "EU VOU!", "cfg": {"c1": "#ffd23c", "sw": 9, "sc": "#0b0b0d", "d": 12, "dc": "#0b0b0d", "rot": -6}, "at": 19},
+{"id": "outros-modelo-2", "event": "Outros eventos", "text": "HOJE\nTEM", "cfg": {"font": "Dela Gothic One", "c1": "#ffffff", "sw": 9, "sc": "#ff3b30", "rot": 4}, "at": 20},
+{"id": "outros-modelo-3", "event": "Outros eventos", "text": "Partiu", "cfg": {"font": "Pacifico", "c1": "#2ff3ff", "sw": 9, "sc": "#0b0b0d"}, "at": 21},
+{"id": "outros-modelo-4", "event": "Outros eventos", "text": "SOLD OUT", "cfg": {"c1": "#ff3b30", "sw": 9, "sc": "#ffffff", "rot": -8, "ls": 3}, "at": 22},
+{"id": "outros-modelo-5", "event": "Outros eventos", "text": "ÚLTIMO\nLOTE", "cfg": {"font": "Bagel Fat One", "fill": "grad", "c1": "#ffd23c", "c2": "#ff4d8d", "sw": 10, "sc": "#ffffff", "sh": 7, "sb": 14}, "at": 23},
+{"id": "outros-modelo-6", "event": "Outros eventos", "text": "ATÉ DE\nMANHÃ", "cfg": {"font": "Barlow Condensed", "b": true, "i": true, "lh": 104, "c1": "#ffffff", "gl": 80, "glc": "#2ff3ff", "sw": 4, "sc": "#0b0b0d"}, "at": 24}
+]

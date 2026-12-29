@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticker Lab</title>
+<meta name="claude:search" content="Sticker Lab é uma biblioteca de adesivos de eventos em PNG transparente para os Stories do Instagram. A pessoa escolhe o evento, toca no adesivo para copiar e cola no Story, ou baixa o PNG. Também cria adesivos de texto com as fontes, cores e modelos de cada evento. Fundo grafite, grade de figurinhas e cores vibrantes por evento. Também chamada de catálogo de figurinhas ou galeria de stickers.">
+<meta name="theme-color" content="#101113">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{--c:#dcff00;--bg:#101113;--card:#1d1f23;--line:#383b42;--mut:#a9adb8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#fff;color-scheme:dark;font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button,a.btn{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.w{max-width:1100px;margin:auto;padding-inline:16px}
+header{padding-block:20px 12px;text-align:center}
+.logo{display:inline-block;margin:0;font:400 clamp(27px,8vw,38px)/1 'Dela Gothic One',Impact,sans-serif;color:#101113;transform:rotate(-3deg);background:#fff;padding:6px;border-radius:16px}
+.logo span{display:inline-block;padding:8px 10px 10px;border-radius:11px}
+.logo span+span{background:var(--c);transition:background .2s}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:8px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 16px;max-width:1100px;margin:auto}
+.row::-webkit-scrollbar{display:none}
+.row button{flex:none;border:0;border-radius:14px;background:var(--card);min-height:52px;padding:0 18px;white-space:nowrap}
+#evs button{font:400 17px/1 'Dela Gothic One',Impact,sans-serif}
+#evs [aria-pressed=true]{background:var(--e);color:#101113}
+#cats button{min-height:44px;background:none;color:var(--mut);font-weight:600;padding:0 14px}
+#cats [aria-pressed=true]{color:#fff;box-shadow:inset 0 -3px var(--c);border-radius:0}
+main{padding-block:4px 48px;min-height:60vh}
+h2{font-size:18px;margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:10px}
+.st{border:0;border-radius:20px;background:var(--card);aspect-ratio:1;padding:13%;display:grid;place-items:center;transition:transform .12s}
+.st:active{transform:scale(.94)}
+.st img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.empty{text-align:center;color:var(--mut);padding:64px 16px}
+footer{text-align:center;padding:0 16px 32px}
+.lnk{background:none;border:0;color:var(--mut);min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}
+dialog{border:0;color:#fff;background:var(--card);padding:0}
+dialog::backdrop{background:#000b}
+#sheet{width:100%;max-width:480px;margin:auto auto 0;border-radius:28px 28px 0 0;padding:20px 20px max(24px,env(safe-area-inset-bottom,0px));text-align:center}
+#sheet[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(60%)}}
+#pic{display:block;margin:4px auto 14px;height:min(210px,30vh);max-width:80%;object-fit:contain}
+#msg{font-size:23px;line-height:1.2;font-weight:700;margin:0 auto 8px;max-width:18em;text-wrap:balance}
+#tip{color:#cfd2da;margin:0 auto 18px;max-width:34em}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;border:2px solid var(--line);background:none;color:#fff;font-weight:700;text-decoration:none;margin-top:10px;padding:8px 14px}
+.btn.on{background:var(--c);border-color:var(--c);color:#101113}
+.btn:disabled{opacity:.45}
+#adm{width:100%;max-width:none;height:100%;max-height:none;background:var(--bg)}
+.a{max-width:680px;margin:auto;padding:16px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{font-size:24px;margin:0}
+form{display:grid;gap:14px;margin-top:12px}
+label{font-weight:600;display:grid;gap:6px}
+input,select{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.drop{position:relative;border:2px dashed #686d79;border-radius:20px;min-height:200px;display:grid;place-items:center;text-align:center;padding:16px;background:var(--card);cursor:pointer}
+.drop input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.drop:focus-within{border-color:#fff}
+.drop img{max-width:100%;height:190px;object-fit:contain}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.note{margin:0;min-height:1.45em}.bad{color:#ff8d85}
+#list,#flist{list-style:none;margin:0;padding:0}
+#flist li{grid-template-columns:minmax(0,1fr) auto!important}#flist b{font-size:23px;font-weight:400;overflow-wrap:anywhere}#list li,#flist li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+#list img{width:60px;height:60px;object-fit:contain}
+#list small,#flist small{display:block;color:var(--mut);font-size:14px}
+#list .act,#flist .act{display:flex;flex-wrap:wrap;justify-content:flex-end}#list .lnk,#flist .lnk{padding:0 8px;color:#fff}
+.make{position:sticky;bottom:0;z-index:2;padding:10px 16px 14px;background:linear-gradient(#10111300,#101113 45%)}
+.make .btn{max-width:480px;margin:auto}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;padding:0 10px}
+.seg [aria-pressed=true]{background:#fff;border-color:#fff;color:#101113}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+#ed{width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);overflow:hidden}
+#ed[open]{display:grid;grid-template:auto minmax(150px,34%) minmax(0,1fr) auto/minmax(0,1fr)}
+#ed .top{padding:6px 8px 6px 16px;gap:8px}
+#ed-ev{width:auto;max-width:60%;min-height:44px;font:400 16px/1.2 'Dela Gothic One',Impact,sans-serif;color:var(--c);border:0;background:var(--card)}
+#stage{position:relative;display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(#8b909c 0 25%,#a9aeb9 0 50%) 0 0/24px 24px}
+#stage canvas{display:block}
+#stage p{margin:0;color:#101113;font-weight:600;padding:16px;text-align:center}
+#body{overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 20px}
+#body>*+*{margin-top:12px}
+#txt{width:100%;font:600 18px/1.3 Figtree,sans-serif;border-radius:14px;border:2px solid var(--line);background:var(--card);color:#fff;padding:11px 14px;resize:none;display:block}
+#body .row{margin-inline:-16px}
+.mod{width:116px;height:78px;padding:9px!important;display:grid;place-items:center}
+.mod canvas{max-width:98px;max-height:60px}
+#fonts button{font-size:21px;min-height:56px}
+#fonts [aria-pressed=true],.mod[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--c)}
+.sub{font-size:15px;font-weight:600;color:var(--mut);margin-bottom:0}.sub+.row{margin-top:4px!important}
+.mh{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-top:4px!important}.mh .lnk{padding:0}
+.tabs{display:grid;grid-template-columns:repeat(4,auto);border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;min-height:46px;color:var(--mut);font-weight:700;padding:0 4px}
+.tabs [aria-selected=true]{color:#fff;box-shadow:inset 0 -3px var(--c)}
+.pane{display:grid;gap:14px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:600}
+.ctl output{color:var(--mut);font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1/-1;min-height:36px;padding:0;border:0;background:none;accent-color:var(--c);margin:0}
+.cl{display:grid;gap:6px;font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button,.sw input{width:44px;height:44px;min-height:44px;border-radius:50%;border:2px solid #686d79;padding:0;flex:none;overflow:hidden}
+.sw input::-webkit-color-swatch-wrapper{padding:0}.sw input::-webkit-color-swatch{border:0}
+.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #fff}
+.sw label{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px}
+.bar{padding:10px 16px max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.bar .btn{margin:0;min-height:50px;padding:6px 10px}
+.bar .two{grid-template-columns:3fr 2fr;gap:10px}
+.bar .lnk{color:#fff;padding:0 6px}.bar .ad{display:flex;flex-wrap:wrap;justify-content:center;column-gap:12px}
+.bar .note:empty{display:none}.bar .note{text-align:center;padding-top:6px}
+@media(min-width:900px){#ed[open]{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 440px}#ed .top{grid-column:1/-1}#stage{grid-row:2/4}#body{grid-column:2;grid-row:2}.bar{grid-column:2;grid-row:3}}
+@media(max-width:480px){#list .act,#flist .act{grid-column:2/4;justify-content:flex-start;margin-left:-8px}#flist .act{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1 class="logo"><span>STICKER</span><span>LAB</span></h1></header>
+<nav aria-label="Eventos e categorias"><div class="row" id="evs"></div><div class="row" id="cats"></div></nav>
+<main class="w" id="main"><p class="empty">Carregando adesivos…</p></main>
+<div class="make"><button class="btn on" id="open-ed">Criar adesivo de texto</button></div>
+<footer><button class="lnk" id="open-adm" hidden>Administração</button></footer>
+
+<dialog id="sheet" aria-labelledby="msg">
+  <img id="pic" alt="">
+  <p id="msg" role="status"></p><p id="tip"></p>
+  <a class="btn on" id="ig" target="_blank" rel="noopener">Abrir Instagram</a>
+  <button class="btn" id="dl">Baixar PNG</button>
+  <button class="lnk" id="close">Escolher outro adesivo</button>
+</dialog>
+
+<dialog id="adm" aria-labelledby="adm-t"><div class="a">
+  <div class="top"><h2 id="adm-t">Administração</h2><button class="lnk" id="adm-x">Voltar</button></div>
+  <form id="login" hidden><label>Senha<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn on">Entrar</button><p class="note bad" id="login-n" role="alert"></p></form>
+  <div id="panel" hidden>
+    <div class="seg" id="adm-tabs" style="margin-top:12px"><button type="button" data-p="p-st" aria-pressed="true">Adesivos</button><button type="button" data-p="p-fo" aria-pressed="false">Fontes</button></div>
+    <div id="p-st">
+    <form id="f">
+      <div class="drop"><img id="prev" alt="Prévia do adesivo" hidden><span id="drop-t">Toque para escolher o PNG<br>com fundo transparente</span><input type="file" id="file" accept="image/png" aria-label="Arquivo PNG"></div>
+      <p class="note" id="file-n" role="status"></p>
+      <label>Nome do adesivo<input id="name" maxlength="60" required autocomplete="off"></label>
+      <div class="two">
+        <div><label>Evento<select id="ev"></select></label><input id="ev-new" maxlength="40" placeholder="Nome do novo evento" aria-label="Nome do novo evento" hidden style="margin-top:8px"></div>
+        <div><label>Categoria<select id="cat"></select></label><input id="cat-new" maxlength="40" placeholder="Nome da nova categoria" aria-label="Nome da nova categoria" hidden style="margin-top:8px"></div>
+      </div>
+      <button class="btn on" id="save">Adicionar adesivo</button>
+      <button class="lnk" type="button" id="cancel" hidden>Cancelar edição</button>
+      <p class="note" id="save-n" role="status"></p>
+    </form>
+    <h2 id="count"></h2><ul id="list"></ul>
+    </div>
+    <div id="p-fo" hidden>
+      <form id="ff">
+        <div><label>Evento<select id="fev"></select></label><input id="fev-new" maxlength="40" placeholder="Nome do novo evento" aria-label="Nome do novo evento" hidden style="margin-top:8px"></div>
+        <div class="drop" style="min-height:110px"><span>Toque para enviar fontes TTF ou OTF<br>Pode escolher vários arquivos de uma vez</span><input type="file" id="ffile" accept=".ttf,.otf,font/ttf,font/otf" multiple aria-label="Arquivos de fonte"></div>
+        <p class="note" id="font-n" role="status"></p>
+      </form>
+      <ul id="flist"></ul>
+    </div>
+  </div>
+</div></dialog>
+
+<dialog id="ed" aria-label="Criar adesivo de texto">
+  <div class="top"><select id="ed-ev" aria-label="Evento"></select><button class="lnk" id="ed-x">Voltar</button></div>
+  <div id="stage"><p id="stage-t">Carregando fontes…</p></div>
+  <div id="body">
+    <textarea id="txt" rows="2" maxlength="120" placeholder="Escreva sua frase" aria-label="Texto do adesivo" autocapitalize="characters" spellcheck="false"></textarea>
+    <p class="note bad" id="miss" role="status" hidden></p>
+    <div class="sub mh"><span>Modelos</span><button class="lnk" id="ed-del" hidden>Excluir modelo</button></div><div class="row" id="mods"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="panes"></div>
+  </div>
+  <div class="bar">
+    <div class="two"><button class="btn on" id="ed-copy">Copiar adesivo</button><button class="btn" id="ed-dl">Baixar PNG</button></div>
+    <div class="ad" id="ed-ad" hidden><button class="lnk" id="ed-save">Salvar na biblioteca</button><button class="lnk" id="ed-mod">Salvar como modelo</button></div>
+    <p class="note" id="ed-n" role="status"></p>
+  </div>
+</dialog>
+
+<script src="tipo.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const OUT='Outros eventos',NEW='__novo';
+const EVENTS=['SUB 018','SUB SUNSET'],CATS=['Logos','Frases','Ingressos','Ícones'];
+const COLOR={'SUB 018':'#dcff00','SUB SUNSET':'#ff7a3c',[OUT]:'#2ff3ff'},EXTRA=['#ff4d8d','#ffd23c','#3dff9e','#6fa8ff'];
+const color=e=>COLOR[e]||EXTRA[[...e].reduce((a,c)=>a+c.charCodeAt(0),0)%4];
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'adesivo';
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const uniq=a=>[...new Set(a)];
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const android=/Android/.test(navigator.userAgent);
+const hosted=!!window.claude?.use;
+
+/* ---------- Armazenamento: página hospedada no Claude ou servidor próprio ---------- */
+const COLS={stickers:'catalog.json',fonts:'fonts.json',styles:'styles.json'};
+const hostedStore={
+  ok:false,base:{},docs:{},db:null,assets:null,
+  async start(show){
+    const merge=c=>{const d=this.docs[c]||[],by=new Set(d.map(x=>x.id));show(c,[...(this.base[c]||[]).filter(b=>!by.has(b.id)),...d.filter(x=>!x.deleted)])};
+    await Promise.all(Object.entries(COLS).map(async([c,f])=>{try{this.base[c]=await(await fetch(f)).json()}catch{}merge(c)}));
+    const db=await claude.use('db');
+    if(!db)return;
+    this.db=db;
+    for(const c in COLS)db.collection(c).onSnapshot(s=>{this.docs[c]=s.docs.map(d=>({...d.data(),id:d.id}));merge(c)},()=>{});
+    const user=await claude.use('user');
+    if(user&&await user.canEdit()){this.assets=await claude.use('assets');if(this.assets){this.ok=true;$('open-adm').hidden=false;adminUI()}}
+  },
+  ready(){return this.ok},
+  async save(c,s,blob){
+    const old=s.asset;
+    if(blob){const a=await this.assets.upload(blob);s={...s,asset:a.id,url:a.url}}
+    const{id,...d}=s;await this.db.doc(c+'/'+id).set(d);
+    if(blob&&old)await this.assets.delete(old).catch(()=>{});
+  },
+  async remove(c,s){
+    const d=this.db.doc(c+'/'+s.id);
+    if(this.base[c]?.some(b=>b.id===s.id))await d.set({deleted:true});else await d.delete();
+    if(s.asset)await this.assets.delete(s.asset).catch(()=>{});
+  }
+};
+const serverStore={
+  pw:'',
+  async call(path,opt={}){
+    const r=await fetch(path,{...opt,headers:{...opt.headers,'x-admin':encodeURIComponent(this.pw)}});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(j.error||'Erro no servidor. Tente de novo.');
+    return j;
+  },
+  async start(show){this.show=show;$('open-adm').hidden=false;try{this.pw=sessionStorage.getItem('pw')||''}catch{}adminUI();await this.load()},
+  async load(){const d=await this.call('api/data',{cache:'no-store'});for(const c in COLS)this.show(c,d[c])},
+  ready(){return !!this.pw},
+  async login(pw){this.pw=pw;try{await this.call('api/login',{method:'POST'})}catch(e){this.pw='';throw e}try{sessionStorage.setItem('pw',pw)}catch{}adminUI()},
+  async save(c,s,blob){
+    if(blob)s={...s,url:(await this.call('api/files',{method:'POST',body:blob,headers:{'content-type':blob.type}})).url};
+    await this.call(`api/${c}/${s.id}`,{method:'PUT',body:JSON.stringify(s),headers:{'content-type':'application/json'}});await this.load();
+  },
+  async remove(c,s){await this.call(`api/${c}/${s.id}`,{method:'DELETE'});await this.load()}
+};
+const store=hosted?hostedStore:serverStore;
+
+/* ---------- Galeria ---------- */
+let all=[],fonts=[],styles=[],ev=EVENTS[0],cat='';
+const events=()=>uniq([...EVENTS,...[...all,...fonts,...styles].map(s=>s.event).filter(e=>e!==OUT),OUT]);
+const cats=l=>uniq([...CATS.filter(c=>l.some(s=>s.category===c)),...l.map(s=>s.category)]);
+const pill=(t,on,f)=>{const b=el('button',{type:'button',textContent:t,onclick:f});b.setAttribute('aria-pressed',on);return b};
+function fromHash(){const h=location.hash.slice(1);const e=events().find(e=>slug(e)===h);if(e){ev=e;cat=''}}
+function draw(){
+  if(!events().includes(ev))ev=EVENTS[0];
+  const l=all.filter(s=>s.event===ev).sort((a,b)=>(a.at||0)-(b.at||0)),cs=cats(l);
+  if(!cs.includes(cat))cat='';
+  document.documentElement.style.setProperty('--c',color(ev));
+  const x=$('evs').scrollLeft;
+  $('evs').replaceChildren(...events().map(e=>{const b=pill(e,e===ev,()=>{ev=e;cat='';history.replaceState(null,'','#'+slug(e));draw();scrollTo(0,0);$('evs').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})});b.style.setProperty('--e',color(e));return b}));
+  $('evs').scrollLeft=x;
+  $('cats').hidden=cs.length<2;
+  $('cats').replaceChildren(pill('Todos',!cat,()=>{cat='';draw()}),...cs.map(c=>pill(c,c===cat,()=>{cat=c;draw()})));
+  $('main').replaceChildren(...(l.length?cs.filter(c=>!cat||c===cat).map(c=>el('section',{},el('h2',{textContent:c}),el('div',{className:'grid'},...l.filter(s=>s.category===c).map(card)))):[el('p',{className:'empty',textContent:'Os adesivos deste evento ainda vão chegar.'})]));
+}
+function card(s){
+  const b=el('button',{type:'button',className:'st',onclick:()=>copy(s)},el('img',{src:s.url,alt:'',loading:'lazy',decoding:'async'}));
+  b.setAttribute('aria-label','Copiar '+s.name);
+  b.addEventListener('pointerdown',()=>{png(s).catch(()=>{})},{passive:true});
+  return b;
+}
+
+/* ---------- Copiar, baixar, abrir ---------- */
+const blobs=new Map();
+function png(s){
+  if(s.made)return s.made;
+  if(!blobs.has(s.url)){
+    const p=fetch(s.url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Blob([b],{type:'image/png'})).catch(()=>viaCanvas(s.url));
+    p.catch(()=>blobs.delete(s.url));blobs.set(s.url,p);
+    if(blobs.size>12)blobs.delete(blobs.keys().next().value);
+  }
+  return blobs.get(s.url);
+}
+// Reserva caso o fetch seja bloqueado: canvas sem preenchimento, então o canal alfa é mantido
+async function viaCanvas(u){const i=new Image();i.src=u;await i.decode();const c=el('canvas',{width:i.naturalWidth,height:i.naturalHeight});c.getContext('2d').drawImage(i,0,0);return new Promise((y,n)=>c.toBlob(b=>b?y(b):n(Error('png')),'image/png'))}
+let cur,madeUrl='';
+async function copy(s){
+  cur=s;let ok=true;const get=png(s);get.catch(()=>{});
+  try{
+    // O Safari exige write() dentro do toque; por isso o PNG entra como promessa
+    await navigator.clipboard.write([new ClipboardItem({'image/png':get})]);
+  }catch{ok=false}
+  if(cur!==s)return;
+  if(s.made){try{const b=await get;if(madeUrl)URL.revokeObjectURL(madeUrl);madeUrl=URL.createObjectURL(b);s.url=madeUrl}catch{return note('ed-n','Não foi possível gerar o PNG. Tente um tamanho menor.',1)}}
+  $('pic').src=s.url;$('pic').alt=s.name;
+  $('msg').textContent=ok?'Adesivo copiado! Agora é só colar no Instagram':'Este aparelho não deixou copiar';
+  const inApp=/Instagram|FBAN|FBAV/.test(navigator.userAgent);
+  $('tip').textContent=ok?'No Story, toque em Aa, segure o dedo na tela e escolha Colar.':
+    inApp?'Abra esta página no Safari ou no Chrome para copiar, ou baixe o PNG e adicione ao Story pela galeria.':
+    'Segure o dedo na imagem acima e escolha Copiar, ou baixe o PNG e adicione ao Story pela galeria.';
+  $('ig').classList.toggle('on',ok);$('dl').classList.toggle('on',!ok);
+  $('close').textContent=s.made?'Voltar ao editor':'Escolher outro adesivo';
+  if(!$('sheet').open)$('sheet').showModal();
+}
+const IG='https://www.instagram.com/';
+$('ig').href=hosted?IG:ios?'instagram://story-camera':android?'intent://story-camera#Intent;scheme=instagram;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent(IG)+';end':IG;
+if(!hosted&&(ios||android))$('ig').removeAttribute('target');
+$('dl').onclick=()=>save(cur,t=>$('tip').textContent=t);
+async function save(s,say){
+  const filename=slug(s.event+' '+s.name)+'.png';
+  try{
+    const b=await png(s);
+    if(hosted){
+      const d=await claude.use('downloads');
+      if(!d)return say(s.made?'O download não está disponível aqui. Toque em Copiar adesivo.':'O download não está disponível aqui. Segure o dedo na imagem acima e escolha Salvar.');
+      await d.save({filename,data:b});
+    }else{
+      const f=new File([b],filename,{type:'image/png'});
+      // No iPhone, o menu do sistema oferece "Salvar Imagem" (vai para Fotos)
+      if(ios&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});
+      else{const u=URL.createObjectURL(b),a=el('a',{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+    }
+  }catch(e){if(e?.name!=='AbortError')say('O download não foi concluído. Tente de novo ou copie o adesivo.')}
+}
+$('close').onclick=()=>$('sheet').close();
+$('sheet').onclick=e=>{if(e.target===$('sheet')){const r=$('sheet').getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)$('sheet').close()}};
+
+/* ---------- Administração ---------- */
+let edit=null,blob=null,busy=false,purl='';
+const note=(i,t,bad)=>{$(i).textContent=t;$(i).classList.toggle('bad',!!bad)};
+const fill=(i,l,v)=>{$(i).replaceChildren(...l.map(x=>el('option',{value:x,textContent:x})),el('option',{value:NEW,textContent:i!=='cat'?'+ Novo evento':'+ Nova categoria'}));if(l.includes(v))$(i).value=v;$(i+'-new').hidden=$(i).value!==NEW};
+const options=(e,c)=>{fill('ev',events(),e);fill('fev',events(),$('fev').value===NEW?NEW:$('fev').value||ev);fill('cat',uniq([...CATS,...all.map(s=>s.category)]),c)};
+for(const i of['ev','cat','fev'])$(i).onchange=()=>{const n=$(i).value===NEW;$(i+'-new').hidden=!n;if(n)$(i+'-new').focus();if(i==='fev')fontDraw()};
+function setPrev(u){$('prev').hidden=!u;if(u)$('prev').src=u;$('drop-t').hidden=!!u}
+function reset(s){
+  edit=s||null;blob=null;$('file').value='';note('file-n',s?'Toque na imagem para substituir o PNG.':'');
+  setPrev(s?.url);$('name').value=s?.name||'';$('ev-new').value=$('cat-new').value='';
+  options(s?.event||$('ev').value||ev,s?.category||$('cat').value);
+  $('save').textContent=s?'Salvar alterações':'Adicionar adesivo';$('cancel').hidden=!s;
+}
+function panel(){
+  const ok=store.ready();$('login').hidden=ok;$('panel').hidden=!ok;
+  if(ok){reset(null);note('save-n','');note('font-n','');listDraw();fontDraw()}
+}
+$('open-adm').onclick=()=>{$('adm').showModal();panel()};
+$('adm-x').onclick=()=>$('adm').close();
+$('login').onsubmit=async e=>{e.preventDefault();note('login-n','');try{await store.login($('pw').value);$('pw').value='';panel()}catch(x){note('login-n',x.message,1)}};
+$('cancel').onclick=()=>{reset(null);note('save-n','')};
+let pick=0;
+$('file').onchange=async()=>{
+  const f=$('file').files[0],n=++pick;if(!f)return;
+  blob=null;note('file-n','Verificando…');
+  try{
+    const h=new Uint8Array(await f.slice(0,8).arrayBuffer());
+    if(![137,80,78,71,13,10,26,10].every((v,i)=>h[i]===v))throw Error('Este arquivo não é PNG. Exporte o adesivo como PNG com fundo transparente.');
+    if(f.size>15*2**20)throw Error('O PNG passa de 15 MB. Exporte uma versão menor.');
+    const u=URL.createObjectURL(f),i=new Image();i.src=u;await i.decode().catch(()=>{throw Error('Não foi possível abrir este PNG. Ele pode estar corrompido.')});
+    const k=Math.min(1,400/Math.max(i.naturalWidth,i.naturalHeight)),w=Math.max(1,i.naturalWidth*k|0),g=Math.max(1,i.naturalHeight*k|0);
+    const x=el('canvas',{width:w,height:g}).getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,w,g);
+    const d=x.getImageData(0,0,w,g).data;let t=0;for(let q=3;q<d.length;q+=4)if(d[q]<10)t++;
+    if(n!==pick)return;
+    if(t/(w*g)<.01)throw Error('Este PNG tem fundo. Remova o fundo e exporte com transparência.');
+    if(purl)URL.revokeObjectURL(purl);purl=u;blob=new Blob([f],{type:'image/png'});setPrev(u);
+    const big=Math.max(i.naturalWidth,i.naturalHeight);
+    note('file-n',`Fundo transparente, ${i.naturalWidth} × ${i.naturalHeight} px.`+(big<800?' Resolução baixa: prefira 1000 px ou mais.':''));
+    if(!$('name').value)$('name').value=f.name.replace(/\.png$/i,'').replace(/[-_]+/g,' ').slice(0,60);
+  }catch(e){if(n!==pick)return;$('file').value='';setPrev(edit?.url);note('file-n',e.message,1)}
+};
+$('f').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;
+  const val=(i,l)=>{const v=$(i).value===NEW?$(i+'-new').value.trim():$(i).value;return l.find(x=>slug(x)===slug(v)&&v)||v};
+  const event=val('ev',events()),category=val('cat',uniq([...CATS,...all.map(s=>s.category)])),name=$('name').value.trim();
+  if(!edit&&!blob)return note('save-n','Escolha um PNG primeiro.',1);
+  if(!name||!event||!category)return note('save-n','Preencha nome, evento e categoria.',1);
+  busy=true;$('save').disabled=true;note('save-n','Salvando…');
+  try{
+    const s={...(edit||{id:slug(name).slice(0,40)+'-'+Date.now().toString(36),at:Date.now()}),name,event,category};
+    await store.save('stickers',s,blob);
+    const was=edit;ev=event;cat='';reset(null);options(event,category);draw();note('save-n',was?'Alterações salvas.':`"${name}" está na biblioteca.`);
+  }catch(x){note('save-n',x.message||'Não foi possível salvar. Tente de novo.',1)}
+  busy=false;$('save').disabled=false;
+};
+// Botão que pede um segundo toque antes de excluir
+function sure(label,f){
+  const b=el('button',{type:'button',className:'lnk',textContent:label});let t;
+  const off=()=>{clearTimeout(t);t=0;b.textContent=label;b.classList.remove('bad')};
+  b.onclick=async()=>{if(!t){b.textContent='Confirmar exclusão';b.classList.add('bad');t=setTimeout(off,4000);return}off();b.disabled=true;await f();b.disabled=false};
+  return b;
+}
+function listDraw(){
+  $('count').textContent=all.length+(all.length===1?' adesivo':' adesivos');
+  const o=events();
+  $('list').replaceChildren(...[...all].sort((a,b)=>o.indexOf(a.event)-o.indexOf(b.event)||(b.at||0)-(a.at||0)).map(s=>{
+    const del=sure('Excluir',async()=>{try{await store.remove('stickers',s);if(edit?.id===s.id)reset(null);note('save-n',`"${s.name}" foi excluído.`)}catch(x){note('save-n',x.message||'Não foi possível excluir.',1);$('save-n').scrollIntoView({block:'center'})}});
+    const ed=el('button',{type:'button',className:'lnk',textContent:'Editar ou substituir',onclick:()=>{reset(s);note('save-n','');$('adm').scrollTo(0,0)}});
+    return el('li',{},el('img',{src:s.url,alt:'',loading:'lazy'}),el('div',{},s.name,el('small',{textContent:s.event+', '+s.category})),el('div',{className:'act'},ed,del));
+  }));
+}
+
+/* ---------- Fontes por evento ---------- */
+const byFam=l=>{const m=new Map();for(const f of l)m.set(f.family,[...(m.get(f.family)||[]),f]);return[...m.values()].sort((a,b)=>rank(b)-rank(a)||a[0].at-b[0].at)};
+const rank=fs=>Math.max(...fs.map(f=>f.primaryAt||0));   // a principal é a marcada por último
+const famsOf=e=>byFam(fonts.filter(f=>f.event===e));
+const fams=e=>{const l=famsOf(e);return l.length?l:famsOf(OUT)};
+const loadFam=fs=>Promise.all(fs.map(f=>Tipo.load(f).catch(()=>{})));
+for(const b of $('adm-tabs').children)b.onclick=()=>{for(const x of $('adm-tabs').children){const on=x===b;x.setAttribute('aria-pressed',on);$(x.dataset.p).hidden=!on}};
+$('ff').onsubmit=e=>e.preventDefault();
+$('ffile').onchange=async()=>{
+  const files=[...$('ffile').files],v=$('fev').value===NEW?$('fev-new').value.trim():$('fev').value,e=events().find(x=>v&&slug(x)===slug(v))||v;
+  $('ffile').value='';if(!files.length||busy)return;
+  if(!e)return note('font-n','Escreva o nome do novo evento primeiro.',1);
+  busy=true;const ok=[],bad=[];
+  for(const f of files){
+    note('font-n',`Enviando ${f.name}…`);
+    try{
+      if(f.size>10*2**20)throw Error('passa de 10 MB.');
+      const buf=await f.arrayBuffer(),{ext,...m}=Tipo.parse(buf);
+      await new FontFace('teste',buf.slice(0)).load().catch(()=>{throw Error('o navegador não conseguiu ler esta fonte.')});
+      m.family=m.family||f.name.replace(/\.\w+$/,'').slice(0,60);
+      const id=slug([slug(e).slice(0,24),slug(m.family).slice(0,40),m.weight,m.italic?'i':'n'].join(' ')),old=fonts.find(x=>x.id===id)||{};
+      await store.save('fonts',{at:Date.now(),...old,id,event:e,...m},new Blob([buf],{type:'font/'+ext}));ok.push(m.family);
+    }catch(x){bad.push(f.name+': '+(x.message||'não foi possível salvar.'))}
+  }
+  busy=false;$('fev-new').value='';fill('fev',events(),e);fontDraw();
+  note('font-n',[ok.length?(ok.length===1?'Fonte salva: ':'Fontes salvas: ')+uniq(ok).join(', ')+'.':'',...bad].filter(Boolean).join(' '),bad.length);
+};
+function fontDraw(){
+  const e=$('fev').value,l=famsOf(e);
+  $('flist').replaceChildren(...(l.length?l.map((fs,i)=>{
+    const p=Tipo.pick(fs,false,false),n=el('b',{textContent:fs[0].family});
+    Tipo.load(p.f).then(()=>n.style.fontFamily=`"${Tipo.face(p.f)}",sans-serif`).catch(()=>{});
+    const kinds=['Regular',p.canB&&'negrito',p.canI&&'itálico'].filter(Boolean).join(', ');
+    const main=i?el('button',{type:'button',className:'lnk',textContent:'Tornar principal',onclick:async()=>{try{await store.save('fonts',{...fs[0],primaryAt:Date.now()});note('font-n',`${fs[0].family} agora é a fonte principal.`)}catch(x){note('font-n',x.message,1)}}}):'';
+    const del=sure('Excluir',async()=>{try{for(const f of fs)await store.remove('fonts',f);note('font-n',`${fs[0].family} foi excluída.`)}catch(x){note('font-n',x.message,1)}});
+    return el('li',{},el('div',{},n,el('small',{textContent:(i?'Secundária':'Principal')+' · '+kinds})),el('div',{className:'act'},main,del));
+  }):e===NEW?[]:[el('p',{className:'empty',textContent:'Este evento ainda não tem fontes. O editor usa as de Outros eventos até você enviar.'})]));
+}
+
+/* ---------- Editor de texto ---------- */
+const PAL={'SUB 018':['#dcff00','#050505','#ffffff','#4a2bd6','#f03ad9'],'SUB SUNSET':['#ffd23c','#ff6a2b','#ff4d8d','#4b1248','#ffffff']};
+const pal=e=>PAL[e]||['#ffffff','#0b0b0d',color(e),'#ffd23c','#ff3b30'];
+let cfg=Tipo.norm({}),text='',own=false,model='',tab='Texto';
+const pct=v=>v+'%',deg=v=>v+'°';
+// [aba, tipo, chave, rótulo, opções ou unidade, condição para aparecer]
+const CTL=[
+['Texto','seg','align','Alinhamento',[['left','Esquerda'],['center','Centro'],['right','Direita']]],
+['Texto','range','size','Tamanho',v=>v],
+['Texto','range','ls','Espaço entre letras',pct],
+['Texto','range','lh','Espaço entre linhas',pct,()=>text.includes('\n')],
+['Texto','range','rot','Rotação',deg],
+['Cor','seg','fill','Preenchimento',[['solid','Cor única'],['grad','Gradiente']]],
+['Cor','color','c1','Cor do texto'],
+['Cor','color','c2','Segunda cor',0,()=>cfg.fill==='grad'],
+['Cor','seg','dir','Direção do gradiente',[[0,'Vertical'],[90,'Horizontal'],[45,'Diagonal']],()=>cfg.fill==='grad'],
+['Cor','range','op','Opacidade',pct],
+['Contorno','range','sw','Espessura do contorno',v=>v||'Sem'],
+['Contorno','color','sc','Cor do contorno',0,()=>cfg.sw>0],
+['Efeitos','range','d','3D',v=>v||'Sem'],
+['Efeitos','seg','dx','Direção do 3D',[[-1,'Esquerda'],[0,'Baixo'],[1,'Direita']],()=>cfg.d>0],
+['Efeitos','color','dc','Cor do 3D',0,()=>cfg.d>0],
+['Efeitos','range','sh','Sombra',v=>v||'Sem'],
+['Efeitos','range','sb','Suavidade da sombra',v=>v,()=>cfg.sh>0],
+['Efeitos','color','shc','Cor da sombra',0,()=>cfg.sh>0],
+['Efeitos','range','gl','Brilho',v=>v||'Sem'],
+['Efeitos','color','glc','Cor do brilho',0,()=>cfg.gl>0],
+['Efeitos','seg','warp','Distorção',[['none','Sem'],['arco','Arco'],['onda','Onda'],['bojo','Bojo'],['cone','Cone']]],
+['Efeitos','range','wi','Força da distorção',v=>v,()=>cfg.warp!=='none'],
+['Efeitos','range','skew','Inclinação',deg]];
+const syncs=[];
+const change=(k,v)=>{cfg[k]=v;if(k==='sh'&&!v)cfg.sb=0;sync();paint()};
+function build(){
+  for(const t of['Texto','Cor','Contorno','Efeitos']){
+    const b=el('button',{type:'button',textContent:t,onclick:()=>{tab=t;sync()}});b.setAttribute('role','tab');$('tabs').append(b);
+    const p=el('div',{className:'pane'});p.setAttribute('role','tabpanel');p.setAttribute('aria-label',t);$('panes').append(p);
+    syncs.push(()=>{b.setAttribute('aria-selected',tab===t);p.hidden=tab!==t});
+    if(t==='Texto')p.append(el('div',{},el('p',{className:'sub',textContent:'Fonte'}),el('div',{className:'row',id:'fonts'})),el('div',{className:'seg',id:'bi'},...[['b','Negrito'],['i','Itálico']].map(([k,l])=>el('button',{type:'button',id:'bi-'+k,textContent:l,onclick:()=>change(k,!cfg[k])}))));
+    for(const[,type,k,label,o,when]of CTL.filter(c=>c[0]===t)){
+      let n,s;
+      if(type==='range'){
+        const[a,z]=Tipo.RANGE[k],i=el('input',{type:'range',id:'c-'+k,min:a,max:z,step:1}),v=el('output');
+        i.oninput=()=>change(k,+i.value);n=el('label',{className:'ctl'},label,v,i);
+        s=()=>{if(+i.value!==cfg[k])i.value=cfg[k];v.textContent=o(cfg[k])};
+      }else if(type==='seg'){
+        const bs=o.map(([v,l])=>{const b=el('button',{type:'button',textContent:l,onclick:()=>change(k,v)});b.v=v;return b});
+        const g=el('div',{className:'seg'},...bs);g.setAttribute('role','group');g.setAttribute('aria-label',label);
+        n=el('div',{className:'cl'},el('span',{textContent:label}),g);s=()=>bs.forEach(b=>b.setAttribute('aria-pressed',b.v===cfg[k]));
+      }else{
+        const w=el('div',{className:'sw'}),i=el('input',{type:'color',id:'c-'+k,oninput:()=>change(k,i.value)});i.setAttribute('aria-label',label+', outra cor');
+        const more=el('label',{},i,'Outra');let key='';
+        n=el('div',{className:'cl'},el('span',{textContent:label}),w);
+        s=()=>{if(key!==ev){key=ev;w.replaceChildren(...pal(ev).map(c=>{const b=el('button',{type:'button',onclick:()=>change(k,c)});b.style.background=c;b.v=c;b.setAttribute('aria-label',label+' '+c);return b}),more)}
+          for(const b of w.querySelectorAll('button'))b.setAttribute('aria-pressed',b.v===cfg[k]);if(i.value!==cfg[k])i.value=cfg[k]};
+      }
+      p.append(n);syncs.push(()=>{n.hidden=!!when&&!when();s()});
+    }
+  }
+}
+// Sem fonte definida (ou se ela foi excluída), vale a principal do evento
+const famNow=(c=cfg,e=ev)=>{const l=fams(e);return l.find(f=>f[0].family===c.font)||l[0]};
+function sync(){
+  for(const f of syncs)f();
+  const fs=famNow(),p=fs?Tipo.pick(fs,cfg.b,cfg.i):{};
+  for(const[k,can]of[['b',p.canB],['i',p.canI]]){$('bi-'+k).disabled=!can;$('bi-'+k).setAttribute('aria-pressed',!!can&&cfg[k])}
+  for(const b of $('fonts').children)b.setAttribute('aria-pressed',b.v===fs?.[0].family);
+  for(const b of $('mods').children)b.setAttribute('aria-pressed',b.v===model);
+  $('ed-del').hidden=!store.ready()||!styles.some(s=>s.id===model);
+}
+let frame=0,paintN=0;
+function paint(){try{localStorage.setItem('rascunho',JSON.stringify({ev,cfg,text,own}))}catch{}cancelAnimationFrame(frame);frame=requestAnimationFrame(show)}
+async function show(){
+  const n=++paintN,fs=famNow();
+  if(!fs)return;
+  const p=Tipo.pick(fs,cfg.b,cfg.i);await Tipo.load(p.f).catch(()=>{});if(n!==paintN)return;
+  const st=$('stage'),c=text.trim()?Tipo.render(text,cfg,p,1000):null;
+  for(const b of['ed-copy','ed-dl','ed-save','ed-mod'])$(b).disabled=!c;
+  if(!c){$t.textContent='Escreva uma frase para começar';st.replaceChildren($t);$('miss').hidden=true;return}
+  // Largura do palco = largura do Story (1080), então o tamanho aparece de verdade
+  const k=Math.min(st.clientWidth/1080/c.unit,(st.clientWidth-24)/c.width,(st.clientHeight-20)/c.height);
+  c.style.width=c.width*k+'px';c.style.height=c.height*k+'px';c.setAttribute('role','img');c.setAttribute('aria-label','Prévia: '+text);st.replaceChildren(c);
+  const m=Tipo.missing(text,p.f);$('miss').hidden=!m.length;$('miss').textContent=m.length?`A fonte ${fs[0].family} não tem: ${m.join(' ')}`:'';
+}
+const $t=$('stage-t');
+const fresh=s=>({cfg:Tipo.norm(s.cfg),text:String(s.text||'').slice(0,120)});
+const stylesOf=e=>{const l=styles.filter(s=>s.event===e);return(l.length?l:styles.filter(s=>s.event===OUT)).sort((a,b)=>(b.at>1e9?b.at:0)-(a.at>1e9?a.at:0)||a.at-b.at)};
+function use(s){const f=fresh(s);cfg=f.cfg;model=s.id;if(!own||!text.trim()){text=f.text;own=false;$('txt').value=text}note('ed-n','');sync();paint()}
+let edN=0;
+async function edDraw(){
+  const n=++edN,e=ev,fl=fams(e),ml=stylesOf(e);
+  $('ed-ev').replaceChildren(...events().map(x=>el('option',{value:x,textContent:x})));$('ed-ev').value=e;
+  $('fonts').replaceChildren(...fl.map((fs,i)=>{
+    const f=Tipo.pick(fs,false,false).f,b=el('button',{type:'button',textContent:fs[0].family,onclick:()=>change('font',fs[0].family)});b.v=fs[0].family;
+    Tipo.load(f).then(()=>b.style.fontFamily=`"${Tipo.face(f)}",sans-serif`).catch(()=>{});return b}));
+  const bs=ml.map(s=>{const b=el('button',{type:'button',className:'mod',onclick:()=>use(s)});b.v=s.id;b.setAttribute('aria-label','Modelo '+s.text.replace(/\n/g,' '));return b});
+  $('mods').replaceChildren(...bs);sync();
+  for(const[i,s]of ml.entries()){
+    const{cfg:c,text:t}=fresh(s),fs=famNow(c,e);if(!fs)continue;
+    const p=Tipo.pick(fs,c.b,c.i);await Tipo.load(p.f).catch(()=>{});if(n!==edN)return;
+    const v=Tipo.render(t,c,p,220);if(v)bs[i].replaceChildren(v);
+  }
+}
+let built=false;
+$('open-ed').onclick=()=>{
+  if(!built){built=true;build();
+    let d;try{d=JSON.parse(localStorage.getItem('rascunho'))}catch{}
+    if(d&&d.own&&d.ev===ev){cfg=Tipo.norm(d.cfg);text=String(d.text||'').slice(0,120);own=true;$('txt').value=text}
+  }
+  $('ed').showModal();note('ed-n','');
+  if(!own){const m=stylesOf(ev)[0];if(m)use(m)}
+  edDraw();paint();
+};
+$('ed-x').onclick=()=>$('ed').close();
+$('ed-ev').onchange=()=>{ev=$('ed-ev').value;cat='';history.replaceState(null,'','#'+slug(ev));draw();const m=stylesOf(ev)[0];if(m)use(m);edDraw();paint()};
+$('txt').oninput=()=>{text=$('txt').value;own=!!text.trim();sync();paint()};
+new ResizeObserver(()=>{if($('ed').open)paint()}).observe($('stage'));
+// O PNG sai em alta resolução, redesenhado do zero e não ampliado da prévia
+const line=()=>text.trim().replace(/\s+/g,' ').slice(0,60);
+function made(){
+  const c=cfg,t=text,p=Tipo.pick(famNow(),c.b,c.i);
+  return{name:line(),event:ev,url:'',made:Tipo.load(p.f).catch(()=>{}).then(()=>{const v=Tipo.render(t,c,p,'export');if(!v)throw Error('vazio');return new Promise((y,n)=>v.toBlob(b=>b?y(b):n(Error('png')),'image/png'))})};
+}
+$('ed-copy').onclick=()=>{note('ed-n','');copy(made())};
+$('ed-dl').onclick=()=>{note('ed-n','');save(made(),t=>note('ed-n',t,1))};
+async function keep(btn,f){if(busy)return;busy=true;btn.disabled=true;note('ed-n','Salvando…');try{note('ed-n',await f())}catch(x){note('ed-n',x.message||'Não foi possível salvar.',1)}busy=false;btn.disabled=false}
+const newId=()=>(slug(line()).slice(0,40)+'-'+Date.now().toString(36));
+$('ed-save').onclick=()=>keep($('ed-save'),async()=>{const m=made(),e=ev;await store.save('stickers',{id:newId(),name:m.name,event:e,category:'Frases',at:Date.now()},await m.made);return`"${m.name}" está em ${e}, categoria Frases.`});
+$('ed-mod').onclick=()=>keep($('ed-mod'),async()=>{const id=newId();await store.save('styles',{id,event:ev,text:text.trim(),cfg:{...cfg,font:famNow()[0].family},at:Date.now()});model=id;own=false;sync();return'Modelo salvo. Ele aparece primeiro na lista.'});
+{const b=sure('Excluir modelo',async()=>{const s=styles.find(x=>x.id===model);if(s)try{await store.remove('styles',s);model='';sync();note('ed-n','Modelo excluído.')}catch(x){note('ed-n',x.message,1)}});b.id='ed-del';b.hidden=true;$('ed-del').replaceWith(b)}
+function adminUI(){$('ed-ad').hidden=!store.ready();if(built)sync()}
+
+addEventListener('hashchange',()=>{fromHash();draw()});
+const DATA={stickers:l=>all=l,fonts:l=>fonts=l,styles:l=>styles=l};
+let first=true;
+store.start((c,l)=>{
+  DATA[c](l||[]);
+  if(first&&all.length){first=false;fromHash()}
+  draw();
+  if($('ed').open&&c!=='stickers')edDraw().then(paint);
+  if($('adm').open&&store.ready()){if(c==='stickers')listDraw();if(c==="fonts")fontDraw()}
+})
+  .catch(()=>{if(!all.length)$('main').replaceChildren(el('p',{className:'empty',textContent:'Não foi possível carregar os adesivos. Verifique a conexão e abra de novo.'}))});
+}
+</script></body></html>
